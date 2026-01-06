@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+        120deg,
+        #c6ffdd,
+        #fbd786,
+        #f7797d
+    );
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+    font-family: Arial, sans-serif;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.container{
+    width: 360px;
+    background-color: antiquewhite;
+    border: 5px solid green;
+    padding: 33px;
+    margin-left: 33%;
+    margin-top: 90px;
+    text-align: center;
+}
+.head{
+    color: green;
+}
+#inp{
+    width: 270px;
+    padding: 8px;
+    border: 1px solid green;
+}
+.btn{
+    width: 50px;
+    height: 34px;
+    background-color: green;
+    color: black;
+    border: 0px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.text ul{
+    background-color: green;
+    position: relative;
+    padding: 7px;
+    text-align: left;
+    font-size: 19px;
+    width: 90%;
+}
+.text ul i{
+    position: absolute;
+    right: 5px;
+    cursor: pointer;
+}
+
+    </style>
+    <title>Document</title>
+</head>
+<body>
+
+<marquee direction="right">Hussnain Todos App</marquee>
+<marquee direction="left">Hussnain Todos App</marquee>
+    <div class="container">
+    <div class="head">
+        <h1>Todo App</h1>
+    </div>
+    <input type="text" name="name" placeholder="Enter Your Task" id="inp">
+    <button class="btn" onclick="Add()">Add</button>
+    <div class="text">
+
+    </div>
+    </div>
+    <script>let inputs = document.getElementById("inp");
+let text = document.querySelector(".text");
+
+function Add(){
+    if(inputs.value == ""){
+        alert("Please Enter Task")
+    }else{
+        let newEle = document.createElement("ul");
+        newEle.innerHTML=`${inputs.value}  <i class="fa-solid fa-trash"></i>`;
+        text.appendChild(newEle);
+        inputs.value="";
+        newEle.querySelector("i").addEventListener("click",remove);
+        function remove(){
+            newEle.remove()
+        }
+        }
+}</script>
+</body>
+</html>
